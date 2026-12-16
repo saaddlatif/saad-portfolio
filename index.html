@@ -67,6 +67,14 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .wire i{display:block;height:8px;border-radius:3px;background:#17171a1f}
 .wire i:nth-child(2){width:40%;height:10px;background:#17171a40}.wire i:nth-child(4){width:70%}
 .wire b{font-family:var(--f-hand);font-size:20px;font-weight:500}
+.pin .tile.sealed{cursor:grab}
+.pin .tile.sealed .tpaper{transform:translateY(-2%)}
+.pin .tile.sealed:hover .tpaper{transform:translateY(-10%)}
+.sealpaper{aspect-ratio:16/10;background:#fbfaf6;display:flex;flex-direction:column;justify-content:flex-start;gap:3px;padding:9% 10px 0;color:var(--ink);background-image:repeating-linear-gradient(-45deg,#17171a08 0 6px,transparent 6px 12px)}
+.sealpaper b{font:600 clamp(12px,1vw,15px) var(--f-display)}
+.sealpaper span{font-size:clamp(10px,.8vw,12px);line-height:1.25;color:#3a3b40}
+.sealpaper em{font:normal 9.5px var(--f-mono);letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-top:2px}
+.seal{position:absolute;right:10px;bottom:52%;z-index:3;font:600 9.5px var(--f-mono);letter-spacing:.14em;color:#b3261e;border:1.5px solid #b3261e;border-radius:3px;padding:3px 6px;rotate:-8deg;background:#fbfaf6cc}
 .boardCue{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);z-index:4;font:11.5px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink);background:#ffffffd9;border:1px solid var(--line);padding:8px 14px;border-radius:999px;white-space:nowrap}
 .boardCue:hover{background:#fff}
 .tile{position:absolute;left:0;top:0;width:clamp(150px,15vw,240px);border-radius:8px;overflow:hidden;z-index:2;will-change:transform;
@@ -438,12 +446,15 @@ body.cur-on .mp{display:block}
 }
 @media (max-width:640px){
   .nav .links{display:none}
-  .pin{height:auto;min-height:max(100svh,900px)}
+  .pin{height:auto;min-height:max(100svh,1080px)}
   .hd{top:88px}
   .name{font-size:16vw}
   .pin .tile{width:38vw}
   .sticky{width:132px;font-size:20px;padding:12px 11px 14px}
   .it.dsk{display:none}
+  .boardCue{display:none}
+  .seal{font-size:7.5px;padding:2px 4px;bottom:44%;right:6px}
+  .sealpaper em{display:none}
   .tl div{grid-template-columns:1fr;gap:2px}
   .cs-hero .stage{aspect-ratio:16/11}
 }
@@ -922,12 +933,12 @@ const HPAL=[['#8b8c7a','#1d1d1b'],['#e8e1cf','#1d1d1b'],['#8f98a6','#14161a'],['
 /* the mind canvas: [html, class, desktop x%,y%,rotate, phone x%,y% or null (hidden on phones)] */
 const BOARD=[
  ...HT.map((t,i)=>['tile',t,[[5,17,-5],[77,15,4],[3,50,3],[80,47,-4],[23,69,-3],[60,70,5]][i],[[5,40],[55,40],[7,57],[56,58],[4,75],[57,76]][i]]),
- ['sticky','Who loses if this ships wrong?',[22,37,-4],[60,90]],
+ ['sealed','',[31,54,-3],[5,88]],
+ ['sticky','Who loses if this ships wrong?',[22,37,-4],[56,89]],
  ['sticky p','Write the trade-off down.',[66,41,5],null],
  ['sticky b','Show me the number.',[84,80,-5],null],
- ['sticky g','Ship it. Let them judge.',[4,82,3],[8,90]],
- ['polaroid','',[44,56,-4],null],
- ['wire','user mgmt · option B',[31,52,2],null],
+ ['sticky g','Ship it. Let them judge.',[4,82,3],null],
+ ['polaroid','',[48,57,-4],null],
  ['scribble','rules before screens →',[61,60,-3],null]];
 let z=10;
 const items=BOARD.map(([k,v,dp,mp])=>{const d=document.createElement('div');let h='';
@@ -935,6 +946,9 @@ const items=BOARD.map(([k,v,dp,mp])=>{const d=document.createElement('div');let 
   d.setAttribute('role','button');d.tabIndex=0;d.setAttribute('aria-label','Open case study: '+CASES[ci].n);
   d.style.setProperty('--fb',f[0]);d.style.setProperty('--ft',f[1]);
   h=`<span class="fback"></span><span class="ttab">CASE_0${ci+1}</span><div class="tpaper"><div class="shot"><img class="shotimg" src="${src}" alt="" draggable="false" onerror="this.style.display='none'"></div></div><span class="ffront"><b>${cn}</b><small>${CASES[ci].y}</small></span>`;}
+ else if(k==='sealed'){d.className='it tile sealed';d.dataset.cur='In progress';d.setAttribute('role','img');d.setAttribute('aria-label','Case study in progress: Bank Alfalah, digital banking, coming after launch');
+  d.style.setProperty('--fb','#2b3a33');d.style.setProperty('--ft','#e9efe9');
+  h=`<span class="fback"></span><span class="ttab">CASE_07 · NOW</span><div class="tpaper"><div class="sealpaper"><span>Designing digital banking now</span><em>Case study after launch</em></div></div><span class="ffront"><b>Bank Alfalah</b><small>2026–</small></span><span class="seal" aria-hidden="true">IN PROGRESS</span>`;}
  else{d.className='it '+k;d.dataset.cur='Drag me';d.setAttribute('aria-hidden','true');
   h=k==='polaroid'?'<img src="images/saad-portrait.jpg" alt="" draggable="false"><i>me, thinking</i>':k==='wire'?`<b>${v}</b><i></i><i></i><i></i><i></i>`:v;}
  if(!mp)d.classList.add('dsk');d.innerHTML=h;d._dp=dp;d._mp=mp;d.style.rotate=dp[2]+'deg';board.appendChild(d);return d;});
