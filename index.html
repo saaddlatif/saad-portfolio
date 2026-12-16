@@ -946,9 +946,9 @@ const items=BOARD.map(([k,v,dp,mp])=>{const d=document.createElement('div');let 
   d.setAttribute('role','button');d.tabIndex=0;d.setAttribute('aria-label','Open case study: '+CASES[ci].n);
   d.style.setProperty('--fb',f[0]);d.style.setProperty('--ft',f[1]);
   h=`<span class="fback"></span><span class="ttab">CASE_0${ci+1}</span><div class="tpaper"><div class="shot"><img class="shotimg" src="${src}" alt="" draggable="false" onerror="this.style.display='none'"></div></div><span class="ffront"><b>${cn}</b><small>${CASES[ci].y}</small></span>`;}
- else if(k==='sealed'){d.className='it tile sealed';d.dataset.cur='In progress';d.setAttribute('role','img');d.setAttribute('aria-label','Case study in progress: digital banking, coming after launch');
+ else if(k==='sealed'){d.className='it tile sealed';d.dataset.cur='In progress';d.setAttribute('role','img');d.setAttribute('aria-label','Case study in progress: Bank Alfalah, digital banking, coming after launch');
   d.style.setProperty('--fb','#2b3a33');d.style.setProperty('--ft','#e9efe9');
-  h=`<span class="fback"></span><span class="ttab">CASE_07 · NOW</span><div class="tpaper"><div class="sealpaper"><span>Designing now for a major bank</span><em>Case study after launch</em></div></div><span class="ffront"><b>Digital banking</b><small>2026–</small></span><span class="seal" aria-hidden="true">CONFIDENTIAL</span>`;}
+  h=`<span class="fback"></span><span class="ttab">CASE_07 · NOW</span><div class="tpaper"><div class="sealpaper"><span>Designing digital banking now</span><em>Case study after launch</em></div></div><span class="ffront"><b>Bank Alfalah</b><small>2026–</small></span><span class="seal" aria-hidden="true">IN PROGRESS</span>`;}
  else{d.className='it '+k;d.dataset.cur='Drag me';d.setAttribute('aria-hidden','true');
   h=k==='polaroid'?'<img src="images/saad-portrait.jpg" alt="" draggable="false"><i>me, thinking</i>':k==='wire'?`<b>${v}</b><i></i><i></i><i></i><i></i>`:v;}
  if(!mp)d.classList.add('dsk');d.innerHTML=h;d._dp=dp;d._mp=mp;d.style.rotate=dp[2]+'deg';board.appendChild(d);return d;});
